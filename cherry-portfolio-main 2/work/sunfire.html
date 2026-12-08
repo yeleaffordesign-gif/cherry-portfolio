@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunfire · 企业级监控平台 · Cherry Ye</title>
+  <meta name="description" content="Sunfire 是一个企业级监控平台，与 Datadog 同类型。本文记录我在这个平台上的几个核心设计判断。">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top" class="article-body" data-progress="true">
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="../" class="nav-logo">
+        <span class="nav-logo-en">intentional<span class="accent-dot">.</span></span>
+        <span class="nav-logo-zh">充满意向的设计</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Floating menu overlay -->
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <span class="menu-label">导航 / Menu</span>
+    <div class="menu-center">
+      <div class="menu-items">
+        <a href="../" class="menu-item">
+          <span class="menu-zh">首页</span>
+          <span class="menu-en">Home</span>
+        </a>
+        <a href="../#work" class="menu-item">
+          <span class="menu-zh">作品</span>
+          <span class="menu-en">Work</span>
+        </a>
+        <a href="../#writing" class="menu-item">
+          <span class="menu-zh">文章</span>
+          <span class="menu-en">Writing</span>
+        </a>
+        <a href="../#about" class="menu-item">
+          <span class="menu-zh">关于</span>
+          <span class="menu-en">About</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right side TOC -->
+  <aside class="article-toc work-toc" id="articleToc" aria-label="项目章节导航">
+    <ul class="toc-list">
+      <li><a href="#chapter-1" class="toc-link" data-target="chapter-1"><span class="toc-num">01</span><span class="toc-text">平台</span></a></li>
+      <li><a href="#chapter-2" class="toc-link" data-target="chapter-2"><span class="toc-num">02</span><span class="toc-text">信息架构</span></a></li>
+      <li><a href="#chapter-3" class="toc-link" data-target="chapter-3"><span class="toc-num">03</span><span class="toc-text">「我的」工作台</span></a></li>
+      <li><a href="#chapter-4" class="toc-link" data-target="chapter-4"><span class="toc-num">04</span><span class="toc-text">Monitor 重构</span></a></li>
+      <li><a href="#chapter-5" class="toc-link" data-target="chapter-5"><span class="toc-num">05</span><span class="toc-text">组件统一</span></a></li>
+      <li><a href="#chapter-6" class="toc-link" data-target="chapter-6"><span class="toc-num">延伸</span><span class="toc-text">Filters</span></a></li>
+    </ul>
+  </aside>
+
+  <!-- Article -->
+  <article class="article work-detail">
+    <div class="article-container">
+
+      <!-- Project Meta -->
+      <div class="article-meta work-meta-row">
+        <span class="article-category">B2B Observability · 作品</span>
+        <span class="meta-divider">·</span>
+        <span class="meta-status">长期迭代</span>
+        <span class="meta-divider">·</span>
+        <span class="meta-time">2022 — 至今</span>
+      </div>
+
+      <!-- Title -->
+      <h1 class="article-title">
+        Sunfire<br>
+        <span class="article-title-sub">企业级监控平台</span>
+      </h1>
+
+      <!-- Lead -->
+      <p class="article-lead">
+        37 租户、20,000+ 应用、跨业务线多角色——<br>
+        在长期演进的复杂平台里，平衡可用性和复杂度的张力。
+      </p>
+
+      <!-- Body -->
+      <div class="article-body-content">
+
+        <!-- Chapter 01 · 平台 -->
+        <div class="judgment" id="chapter-1">
+          <div class="judgment-number">01</div>
+          <h2 class="judgment-title">平台</h2>
+        </div>
+
+        <p>Sunfire 是一个企业级监控平台，与 Datadog 同类型。覆盖 Monitor、APM、指标、Trace、拓扑、日志、大盘、Event、Problems 等核心模块。</p>
+
+        <p class="aside">服务 37 个租户，20,000+ 应用。租户横跨不同业务的产品线，用户角色包含应用开发工程师和运维 / SRE 两类。</p>
+
+        <p>我担任 Sunfire 的 Design Owner 已近 4 年，负责平台的全量设计——从顶层信息架构到模块交互细节。</p>
+
+        <!-- Chapter 02 · 信息架构 -->
+        <div class="judgment" id="chapter-2">
+          <div class="judgment-number">02</div>
+          <h2 class="judgment-title">信息架构<br><span class="chapter-subtitle">三视角 · 工具层 · 顶部导航</span></h2>
+        </div>
+
+        <p>核心判断：信息架构从领域事实推导。</p>
+
+        <p>三视角对应观测的三种基本对象——应用、业务、个人。工具层对应能力本身。顶部导航对应跨视角、跨场景的查找与切换需求。</p>
+
+        <p class="ia-workflow">判断 —— 基于 11 条用户访谈、JTBD 任务拆解。<br>菜单 —— 基于真实埋点数据，结合 Datadog 菜单职能与核心场景流程的对比。<br>最终推导结构 —— 顶部全局导航 + 左侧菜单（三视角 + 工具层）。</p>
+
+        <!-- 菜单使用数据图 -->
+        <figure class="work-figure work-figure-clean work-figure-tinted">
+          <img src="../assets/images/work/menu-usage-data.svg" alt="基于真实埋点的顶部菜单点击量：业务监控 825 / 我的 546 / 应用监控 459 / 工作台 272，揭示「我的」承担「找东西」的角色" loading="lazy">
+        </figure>
+
+        <p>「我的」承载的不是“个性化推荐”，而是用户“找东西”的需求——关注内容是场景依赖的，不是一份固定清单。这一判断重新定义了「我的」视角的功能边界——同时也让原本独立的「工作台」菜单不再需要存在，相关能力收敛进「我的」（详见下一章）。</p>
+
+        <p>顶部导航不归属于任何视角，但用户在任何场景下都可能需要：跨相关平台的菜单切换、全局搜索、常用功能、最近、收藏。这些能力收敛在顶部，让用户能跨视角、跨场景地快速到达目标。</p>
+
+        <!-- IA 整体结构手绘 wireframe（5 部分：顶部导航 / 菜单（三视角+工具区）/ 收藏 / 最近访问 / 快捷入口）-->
+        <figure class="work-figure work-figure-wireframe">
+          <img src="../assets/images/work/sunfire-ia-wireframe.png" alt="Sunfire 信息架构的整体 wireframe 草图：① 顶部导航 / ② 左侧菜单（三视角 + 工具区）/ ③ 收藏 / ④ 最近访问 / ⑤ 快捷入口" loading="lazy">
+        </figure>
+
+        <!-- Chapter 03 · 「我的」工作台 -->
+        <div class="judgment" id="chapter-3">
+          <div class="judgment-number">03</div>
+          <h2 class="judgment-title">「我的」工作台<br><span class="chapter-subtitle">关注 = 主动管理的资产 + 当下场景需要的对象</span></h2>
+        </div>
+
+        <!-- 「我的」工作台截图 -->
+        <figure class="work-figure">
+          <img src="../assets/images/work/sunfire-my-workspace.png" alt="「我的」工作台：聚合个人资产（预警规则、监控项、应用、大盘）、订阅与模版（订阅组、规则模版、消息模版）、关注内容（最近访问、公告）以及常用操作入口" loading="lazy">
+        </figure>
+
+        <p>核心判断：用户的关注内容是依赖场景的，不是固定清单。</p>
+
+        <p>升级后的「我的」重新梳理整合了原「工作台」菜单的能力——旧版「我的」只承载用户的个人资产（预警规则、监控项、应用、大盘等），旧版「工作台」承载关注的报警事件、公告、功能入口等。新版「我的」把两者合并为一个完整的个人视角。</p>
+
+        <p>页面聚合四类信息：用户的资产管理、报警事件、最近访问、平台公告。资产模块按“资产类型 × 用户关系”二维结构组织，告警类内容置顶。</p>
+
+        <!-- Chapter 04 · Monitor 重构 -->
+        <div class="judgment" id="chapter-4">
+          <div class="judgment-number">04</div>
+          <h2 class="judgment-title">Monitor 重构<br><span class="chapter-subtitle">类型统一 · 配置流程的简化</span></h2>
+        </div>
+
+        <p>核心判断：Monitor 重构的首要动作是类型统一——原本 12 种监控项类型合并为一个「通用监控项」。统一之后，原本不同类型各自的配置流程需要被新结构承接，并在此基础上做进一步的简化。</p>
+
+        <h3 class="sub-heading">类型统一</h3>
+
+        <p>原本平台里有 12 种独立的监控项类型——分钟级 / 秒级 × 无 key / 多 key、常用服务指标、多指标监控、统计 Top、归档统计、关键字监控等。每种都有自己的配置入口、字段、流程；用户在开始配置之前，必须先对这 12 种类型建立认知，才能做出选择。新方案把这些类型在信息架构层合并为「通用监控项」：一个监控项里可以建任何类型的指标，也可以同时建多种类型指标——既消除了类型认知负担，也释放了监控项的配置能力。（底层的指标定义与采集能力是平台既有能力；本次重构的设计对象是类型的信息架构统一与配置流程的重新组织，而非指标引擎本身。）</p>
+
+        <h3 class="sub-heading">上线后 · 采用与验证</h3>
+
+        <p>通用监控项作为统一入口上线，12 种旧类型入口并未下线、保持同等可见，用户配置时可自由选择。上线后通用类型已有真实使用；但在创建侧，目前多数新建监控项仍从旧类型入口进入——旧入口未下线、存量资产持续被使用、老用户存在路径依赖，通用类型的采用仍处早期。</p>
+
+        <p>这并不动摇类型统一的设计依据——它来自领域事实：用户配置时真正要回答的是“监控什么数据”，而不是“选哪种类型”，前置的类型区分本身就是设计强加的认知负担；这个判断的成立与否，取决于用户任务的结构，而非采用得多快。</p>
+
+        <p class="aside">采用进度本身，现有埋点还回答不了：它记录的是监控项的访问量，而非“配置时是否选择通用”。要真正验证类型统一的采用，需要在配置入口补埋类型选择行为——这是已识别的下一步。</p>
+
+        <h3 class="sub-heading">步数缩短</h3>
+
+        <p>通用编辑面板替代了原本相同操作的重复弹窗。在此基础上，对原监控项类型里 TOP 6 的类型分别做了步数测算——旧版 11-14 步（部分步骤随配置数量重复），新方案收敛到 5-6 步。</p>
+
+        <p class="aside">口径说明：这是基于配置流程的<strong>设计测算</strong>（逐步拆解两版流程的操作步骤），不是线上实测的耗时或错误率数据。</p>
+
+        <!-- 步数对比图 -->
+        <figure class="work-figure work-figure-wide work-figure-clean work-figure-tinted">
+          <img src="../assets/images/work/monitor-steps-comparison.svg" alt="监控项创建步数对比：基于 TOP 6 高频场景，线上版本 11-14 步对比新方案 5-6 步" loading="lazy">
+        </figure>
+
+        <!-- 监控项配置面板 -->
+        <figure class="work-figure work-figure-wide">
+          <img src="../assets/images/work/monitor-item-config.png" alt="Monitor 通用编辑面板：左侧配置采集信息（筛选列 / 分组列 / 采样列 / 指标列等）+ 中间日志预览（线上日志拉取与列值采样）+ 右侧选取规则（划词规则 / 分割符规则 / 语法编辑规则）" loading="lazy">
+        </figure>
+
+        <h3 class="sub-heading">流程解耦</h3>
+
+        <p>原本监控项和规则是绑死的，规则只能用监控项中的指标，无法跨监控项选指标。且监控项类型在统一之前被切分得很细，规则的可配置范围就进一步被限制。</p>
+
+        <p>新方案把两者解耦：规则可以选任何监控项的指标来组合条件，组合的自由度和可能性都大幅扩大。这让规则能承接更复杂的业务场景，也支持用户配出更自定义化的预警规则。</p>
+
+
+        <!-- Chapter 05 · 跨模块的组件统一 -->
+        <div class="judgment" id="chapter-5">
+          <div class="judgment-number">05</div>
+          <h2 class="judgment-title">跨模块的组件统一<br><span class="chapter-subtitle">识别共性 → 专用组件</span></h2>
+        </div>
+
+        <!-- 组件本身截图（filter 组合筛选器）-->
+        <p style="margin-bottom: 16px; color: #999; font-size: 14px;">示例：Filters 查询</p>
+        <figure class="work-figure work-figure-wide work-figure-clean">
+          <img src="../assets/images/work/filters.png" alt="Sunfire 跨模块专用组件：filter 组合筛选器，支持多字段组合、选项联想、代码视图切换" loading="lazy">
+        </figure>
+
+        <!-- Metric Explorer 中的指标选择组件 -->
+        <p style="margin-bottom: 16px; color: #999; font-size: 14px;">示例：指标选择</p>
+        <figure class="work-figure work-figure-wide work-figure-clean" style="margin-top: 20px;">
+          <img src="../assets/images/work/metric-selector.png" alt="Metric Explorer 中的指标选择组件：跨模块统一的 filter 组合筛选器，支持多维度组合查询、即时搜索、多选" loading="lazy">
+        </figure>
+
+        <p>核心判断：识别跨模块的共性，统一为专用组件。</p>
+
+        <p>平台里有些操作模式天然跨模块——查找指标、组合 filter、选择时间范围、选择应用——它们在不同模块出现时承担的是同一种交互。把这些跨模块共性识别出来，统一为这个领域的专用组件，让它们在不同模块里保持一致的样式和操作逻辑。</p>
+
+        <p>其中 Filters 组件作为 Sunfire 跨模块复用最高的核心组件，其设计抽象详见末尾的<a class="aside-link" href="#chapter-6">「延伸阅读 · Filters」</a>。</p>
+
+        <h3 class="sub-heading">沉淀为 Design System</h3>
+
+        <p>识别共性、统一为专用组件，如果只停在“每次设计时记得保持一致”，一致性就依赖设计者的自觉。要让它成为系统层的约束，需要把这些判断沉淀成可被消费的规范。我独立搭建了 Sunfire Design System，并借助 AI 把平台既有的视觉规则结构化为 design token。</p>
+
+        <figure class="work-figure work-figure-wide work-figure-clean">
+          <img src="../assets/images/work/sunfire-ds-tokens.png" alt="Sunfire Design System v1.0.0 · Design Token 页：144 个 token 覆盖 Color / Typography / Spacing / Size / Border Radius / Shadow / Motion 七类，采用原始 Palette + 语义色两层结构" loading="lazy">
+          <figcaption class="figure-caption">
+            Design Token · 144 个 token，遵循 W3C Design Tokens 标准
+          </figcaption>
+        </figure>
+
+        <p>Token 分两层：原始 Palette 与语义色。业务侧优先消费语义色——这样换肤、主题调整、语义调色都只需改中间层，不必回头动每个消费点。这是把“一致性”从设计约定变成结构约束。</p>
+
+        <figure class="work-figure work-figure-wide work-figure-clean">
+          <img src="../assets/images/work/sunfire-ds-component.png" alt="Sunfire Design System · 组件 Demo 页：SpanFilter 组件的交互演示、引入方式与 tsx 用法示例，左侧为组件目录" loading="lazy">
+          <figcaption class="figure-caption">
+            组件 Demo · 每个组件提供可交互演示与 tsx 用法
+          </figcaption>
+        </figure>
+
+        <p>组件库首批收录的四个组件——GroupTagKey、DefineTagKey、MetricSelect、SpanFilter——都不是通用控件，而是本章讲的那些“跨模块共性”的直接产物：聚合维度、条件关系、指标选择、Span 过滤。它们是可观测领域的专用组件，也正是识别共性这套判断落到工程侧的形态。</p>
+
+        <p class="aside"><strong>边界与现状</strong><br>
+        当前是 v1.0.0。这 144 个 token 编码的是 Sunfire 全平台通用的视觉语言，首批从 problems 模块抽取落库；全平台 token 的抽取仍在进行中。组件同理——平台里已统一的专用组件不止这四个，收录进 DS 的工作与 token 抽取同步推进。<br>
+        token 化的组织方式，是朝 Design-to-Code 方向做的结构准备，为未来与前端工程的对接预留了基础——能否直接落地 D2C 仍取决于具体技术栈，是下一步要验证的方向。</p>
+
+        <!-- Chapter 06 · 延伸阅读 · Filters -->
+        <div class="judgment" id="chapter-6">
+          <div class="judgment-number">延伸</div>
+          <h2 class="judgment-title">Filters<br><span class="chapter-subtitle">三种形态，共享一份过滤逻辑</span></h2>
+        </div>
+
+        <p>Filters 是 Sunfire 跨模块复用最高的核心组件之一。它支持三种交互形态——代码、选择框、表单——每种形态对应不同的输入方式，但共享同一份过滤逻辑、可实时互转（多形态互转已在 Trace、Metric Explorer、规则配置、Event 等模块上线）。</p>
+
+        <p>这套抽象不是一次设计出来的，而是 Sunfire 中后期沉淀的结果。</p>
+
+        <p><strong>演进 · 从场景适配到用户习惯适配</strong></p>
+
+        <p>早期做拓扑、规则配置等模块时，Filters 是按场景各自实现的——拓扑里用选择框，规则配置里用表单。每个模块都为自己的场景选了“最合适”的形态。</p>
+
+        <p>但“场景决定形态”只是工具视角的推导——用户的实际使用习惯，并不沿着工具划的场景边界走：同一个用户跨模块的偏好可能完全不同，同一个模块里不同用户的偏好也未必一致。</p>
+
+        <p>早期“按场景固定一种形态”的假设——这个场景的用户都偏好同一种输入方式——在真实使用中并不成立。</p>
+
+        <p>迭代后的判断：场景决定开放哪几种形态，用户习惯决定用哪种。形态可组合可拆分，可在同一个 Filters 实例里实时互转。</p>
+
+        <p><strong>五个场景的形态分布</strong></p>
+
+        <figure class="work-figure work-figure-wide work-figure-clean">
+          <img src="../assets/images/work/filters-five-scenarios.png" alt="Sunfire Filters 五个核心场景的形态分布：Span 查询全量提供三种形态，Metric Explorer / Event / 规则配置提供代码 + 选择框，拓扑只提供选择框" loading="lazy">
+        </figure>
+
+        <p>五个核心场景的形态分布，呈现一个从全量到克制的光谱——</p>
+
+        <p><strong>Span 查询是这套抽象的压力测试点。</strong>Span 是 Trace 里粒度最细的单位，一次查询可能涉及几十个过滤条件，使用频率和强度都远高于其他场景。在这种场景下，任何一类用户被排除都会导致不可用——所以 Span 必须全量提供三种形态，必须支持任意两两互转，必须把每一种形态的完成度做到最高。</p>
+
+        <p><strong>Metric Explorer、规则配置、Event 提供代码 + 选择框。</strong>这些场景既有探索性查询（代码态高效），也有日常筛选（选择框低门槛）。两种形态并存、实时互转，让不同习惯的用户都能找到自己的输入方式。</p>
+
+        <p><strong>拓扑只提供选择框。</strong>用户在拓扑里以快速筛选为主，代码态会增加认知负担、表单则太重。</p>
+
+        <p><strong>历史记录 · 承接用户的近期关注</strong></p>
+
+        <p>选择框和表单各自保留最近 5-10 次的 Filters 组合，一键复用——这两类查询高频且相似，历史记录把“配置成本”从每次都付降到只付第一次。代码形态本身是个简洁输入框、无独立历史入口，但靠形态互转自然继承了复用能力。</p>
+
+        <p>历史记录限定在单场景内、不跨场景共享：跨场景复用 Filters 的实际频率不高，不同场景过滤结构差异大，强行打通反而增加找回历史的认知噪音。</p>
+
+        <p><strong>收束</strong></p>
+
+        <p>这套抽象的本质——输入方式是用户的习惯、复用模式是用户的近期关注，都不属于场景；场景只决定开放多少种形态。它带来的结果是：用户协作不会产生认知断层——一份 Filters 表达在任何场景里都能被理解、被复用；新场景接入时，只需回答“开放哪些形态、提供怎样的复用机制”，而不再是“该用哪种 filter”。</p>
+
+        <!-- 文末文章引导 -->
+        <div class="work-article-link">
+          <p>关于这些判断背后的设计思考——</p>
+          <a href="../writing/three-judgments.html" class="article-link-pill">
+            <span class="link-arrow">→</span>
+            <span class="link-text">《复杂的 Obs 产品：三个体验设计判断》</span>
+          </a>
+        </div>
+
+      </div>
+
+
+      <!-- Byline -->
+      <div class="article-byline article-byline-end">
+        <span class="byline-author">Cherry</span>
+      </div>
+
+      <!-- Article End -->
+      <div class="article-end">
+        <span class="end-mark">·</span>
+      </div>
+
+      <!-- Prev / Next work nav -->
+      <nav class="work-nav" aria-label="作品切换">
+        <a href="sre-agent.html" class="work-nav-link work-nav-prev">
+          <span class="work-nav-direction">← 上一个作品</span>
+          <span class="work-nav-title">SRE Agent · AI 运维助手</span>
+        </a>
+        <a href="trace-for-ai.html" class="work-nav-link work-nav-next">
+          <span class="work-nav-direction">下一个作品 →</span>
+          <span class="work-nav-title">Trace for AI · AI 应用可观测性</span>
+        </a>
+      </nav>
+
+      <!-- Back -->
+      <div class="article-back">
+        <a href="../#work" class="back-link">
+          <span class="back-arrow">←</span>
+          <span>返回作品集</span>
+        </a>
+      </div>
+
+    </div>
+  </article>
+
+  <script src="../assets/nav.js"></script>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const menuOverlay = document.getElementById('menuOverlay');
+
+    function openMenu() {
+      menuOverlay.classList.add('open');
+      menuToggle.classList.add('active');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuOverlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      menuOverlay.classList.remove('open');
+      menuToggle.classList.remove('active');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuOverlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', () => {
+      if (menuOverlay.classList.contains('open')) closeMenu();
+      else openMenu();
+    });
+
+    document.querySelectorAll('.menu-item').forEach(item => {
+      item.addEventListener('click', () => setTimeout(closeMenu, 100));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuOverlay.classList.contains('open')) closeMenu();
+    });
+
+    // TOC scroll spy
+    const tocLinks = document.querySelectorAll('.toc-link');
+    const sections = Array.from(tocLinks)
+      .map(link => document.getElementById(link.dataset.target))
+      .filter(Boolean);
+
+    function updateActiveSection() {
+      const scrollPos = window.scrollY + window.innerHeight * 0.3;
+      let activeId = null;
+      sections.forEach(section => {
+        if (section.offsetTop <= scrollPos) activeId = section.id;
+      });
+      tocLinks.forEach(link => {
+        link.classList.toggle('active', link.dataset.target === activeId);
+      });
+    }
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    updateActiveSection();
+  </script>
+
+</body>
+</html>

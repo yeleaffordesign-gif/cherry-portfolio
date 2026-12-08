@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Problem · 智能告警聚合与 AI 根因排查 · Cherry Ye</title>
+  <meta name="description" content="把分散告警收束为单一排查单元的白盒排障体验。按决策节点分配多触点信息密度，按验证路径拆解推理依据与 AI 边界。">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top" class="article-body" data-progress="true">
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="../" class="nav-logo">
+        <span class="nav-logo-en">intentional<span class="accent-dot">.</span></span>
+        <span class="nav-logo-zh">充满意向的设计</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Floating menu overlay -->
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <span class="menu-label">导航 / Menu</span>
+    <div class="menu-center">
+      <div class="menu-items">
+        <a href="../" class="menu-item">
+          <span class="menu-zh">首页</span>
+          <span class="menu-en">Home</span>
+        </a>
+        <a href="../#work" class="menu-item">
+          <span class="menu-zh">作品</span>
+          <span class="menu-en">Work</span>
+        </a>
+        <a href="../#writing" class="menu-item">
+          <span class="menu-zh">文章</span>
+          <span class="menu-en">Writing</span>
+        </a>
+        <a href="../#about" class="menu-item">
+          <span class="menu-zh">关于</span>
+          <span class="menu-en">About</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right side TOC -->
+  <aside class="article-toc work-toc" id="articleToc" aria-label="项目章节导航">
+    <ul class="toc-list">
+      <li><a href="#chapter-1" class="toc-link" data-target="chapter-1"><span class="toc-num">01</span><span class="toc-text">定位与边界</span></a></li>
+      <li><a href="#chapter-2" class="toc-link" data-target="chapter-2"><span class="toc-num">02</span><span class="toc-text">按决策节点裁剪</span></a></li>
+      <li><a href="#chapter-3" class="toc-link" data-target="chapter-3"><span class="toc-num">03</span><span class="toc-text">按验证路径分层</span></a></li>
+      <li><a href="#closing" class="toc-link" data-target="closing"><span class="toc-num">—</span><span class="toc-text">收束</span></a></li>
+    </ul>
+  </aside>
+
+  <!-- Article -->
+  <article class="article work-detail">
+    <div class="article-container">
+
+      <!-- Project Meta -->
+      <div class="article-meta work-meta-row">
+        <span class="article-category">AI for Ops · 作品</span>
+        <span class="meta-divider">·</span>
+        <span class="meta-status">灰度中</span>
+        <span class="meta-divider">·</span>
+        <span class="meta-time">2026.05 — 至今</span>
+      </div>
+
+      <!-- Title -->
+      <h1 class="article-title">
+        Problem<br>
+        <span class="article-title-sub">智能告警聚合与 AI 根因排查</span>
+      </h1>
+
+      <!-- Lead -->
+      <p class="article-lead">
+        将「N 条报警 → N 次打扰、N 次排查」收束为「一个问题 → 一张卡、一次排查」——在自动聚合与 AI 诊断介入时，守住人的判断路径与控制边界。
+      </p>
+
+      <!-- Body -->
+      <div class="article-body-content">
+
+        <!-- Chapter 01 · 定位与边界 -->
+        <div class="judgment" id="chapter-1">
+          <div class="judgment-number">01</div>
+          <h2 class="judgment-title">定位与边界</h2>
+        </div>
+
+        <p>Problem 是 Sunfire 中介于单条 Alert 与故障之间的聚合排查单元（形态接近 Dynatrace Problem），2026 年 5 月下旬启动，目前在部分应用灰度。一条 Problem 经过「发生 → 聚合告警 → 触达分流 → 排查核验 → 处置恢复」五个节点；复盘归属故障体系，不在本模块范围内。</p>
+
+        <p>底层聚合策略、聚合配置规则、状态流转机制及根因分析（RCA）数据能力由产品与技术侧确立。我负责全链路体验架构与交互设计（覆盖钉钉卡片、端内 H5、PC 列表 / 详情 / 配置页及原有观测页侧栏），并与产品共同对齐，主导了两类核心体验判断：<strong>按决策节点分配信息密度</strong>，以及<strong>按验证路径组织白盒推理与 AI 边界</strong>。</p>
+
+        <figure class="work-figure work-figure-wireframe" style="margin-top: 20px;">
+          <img src="../assets/images/work/problem-full-flow-wireframe.png" alt="Problem 全链路手绘线稿：① 聚合配置 → ② 钉钉端触达（钉钉卡片与端内 H5）→ ③ 按线索直达进入排查（Problem 详情页、指标视图页、预警规则页）；暖裸色标出 RCA 贯穿全链路，砖红圈注标出 RCA 侧栏嵌入原有观测现场" loading="lazy">
+          <figcaption class="figure-caption">
+            从聚合配置、钉钉触达（卡片与端内 H5）到按线索直达排查端；暖色区标出 RCA 贯穿全链路，并同步以侧栏形式嵌入原有指标与规则现场。
+          </figcaption>
+        </figure>
+
+        <!-- Chapter 02 · 按决策节点裁剪 -->
+        <div class="judgment" id="chapter-2">
+          <div class="judgment-number">02</div>
+          <h2 class="judgment-title">按决策节点裁剪<br><span class="chapter-subtitle">按节点职能分配信息密度，分离客观状态与人工轨迹</span></h2>
+        </div>
+
+        <p><strong>核心判断：降噪的对象不是告警条数，而是人的重新判断次数；不同触点放什么信息与动作，由所在节点的决策任务和容器承载力决定。</strong></p>
+
+        <p>在触达节点，同一聚合问题往往横跨多个监控项与实体，同时发给开发、SRE 等不同角色，接收者也处于工位、外出或休息等不同处境。钉钉卡片不按单一角色定制，第一屏只给判断「是否相关、是否立即介入」的最小充分依据，并把「接手」留在卡片上；承担事后回查的 PC 列表页，则将「处理人」默认收进列配置隐藏。决策发生在哪个节点，信息与动作就优先落在哪个触点。</p>
+
+        <p>告警在聊天窗口里按时间线性滚动，等级升级或新告警聚合会触发二次推送，其间常穿插并发告警与群内讨论。卡片保持固定骨架与识别锚点，让人在并发流中快速锁定同一问题，并在顶部前置变化摘要，免去重读全量信息。</p>
+
+        <p>随问题推进，信息与动作同步收放：Open 态保留值班、摘要与处置动作；指标回落进入 Recover 态后，处置失去前提，卡片收起操作，只留恢复结果与详情入口。同时，界面分离「指标是否恢复的系统客观状态」与「人工接手、完结的过程轨迹」——状态标识只表达客观事实，人工过程沉淀至详情页时间线与独立完结区，避免自动恢复与人为完结混杂；复发则新建 Problem，通过「相似 Problem」回溯历史。</p>
+
+        <p>多触点协同，本质是由节点职能决定内容，由容器限度决定分层。</p>
+
+        <figure class="work-figure work-figure-wide card-lifecycle-figure">
+          <div class="card-lifecycle-cards">
+            <div class="card-lifecycle-col">
+              <div class="card-anatomy-head">首次推送 · Open</div>
+              <img src="../assets/images/work/problem-card/state-open.png" alt="Problem 钉钉卡片首次推送 Open 态：保留摘要、诊断区、值班信息与接手 / 运维处置入口" loading="lazy">
+            </div>
+            <div class="card-lifecycle-col">
+              <div class="card-anatomy-head">二次推送 · 新增与升级前置</div>
+              <img src="../assets/images/work/problem-card/state-upgrade.png" alt="Problem 钉钉卡片二次推送升级增量态：固定卡片骨架锚定并发流，顶部横幅前置展示新增指标与升级至 Critical 的局势变化" loading="lazy">
+            </div>
+            <div class="card-lifecycle-col">
+              <div class="card-anatomy-head">恢复推送 · Recover</div>
+              <img src="../assets/images/work/problem-card/state-recover.png" alt="Problem 钉钉卡片 Recover 态：指标恢复后收起接手与值班操作，只留持续时间、事件数、指标回落曲线与查看详情入口" loading="lazy">
+            </div>
+          </div>
+
+          <div class="card-lifecycle-timeline">
+            <div class="card-anatomy-head">PC 详情页 · 系统客观状态、人工完结区与时间线语义分离</div>
+            <img src="../assets/images/work/problem-detail-timeline-strip.png" alt="Problem PC 详情页顶部局部：标题旁 Recover 仅表达指标恢复的系统事实，右上角独立承接已完结人及说明，下方时间轴映射告警触发、人工介入与自动恢复" loading="lazy">
+          </div>
+
+          <figcaption class="figure-caption">
+            固定骨架锚定并发流，二次推送顶部横幅前置局势差异；恢复态收起失效处置动作，详情页将指标恢复的系统客观状态与人工完结、时间线轨迹物理分离。
+          </figcaption>
+        </figure>
+
+        <!-- Chapter 03 · 按验证路径分层 -->
+        <div class="judgment" id="chapter-3">
+          <div class="judgment-number">03</div>
+          <h2 class="judgment-title">按验证路径分层<br><span class="chapter-subtitle">以过程白盒替代概率打分，嵌入原有现场并显性化边界</span></h2>
+        </div>
+
+        <p><strong>核心判断：高风险排障中，信任来自可追溯的推理过程与多源互证，而非抽象的概率标签；AI 的能力边界与失效状态同样需要显性呈现。</strong></p>
+
+        <p><strong>初判验证与能力边界。</strong>行业在 AI 排障信任上有两条路径：一类用置信度收口（如 New Relic 的百分比排序、Harness 前台收敛为三态标签），另一类靠推理白盒建立确定性（如 Dynatrace 依赖物理拓扑的因果树、Datadog 的 Agent Trace）。前期也曾考虑用置信度视觉语言表达把握程度，但在凌晨突发告警的高压现场，工程师难以感知 70 分与 80 分的语义差异，抽象分值反而增加判算负担，平台也不依赖重度静态物理拓扑。因此卡片放弃前台打分，将诊断区拆为「指标（事实）」「分析结论（结论与因果链）」「排查思路（分步推理，关键指标与 SQL ID 可直接下钻）」三层，让推理依据本身成为初判抓手。</p>
+
+        <p>当 AI 失效或未配置时，沉默比失效本身更消耗信任。「分析失败」与「未开启自动诊断」会主动收缩 Tab 层级，直接露出 Trace ID 排查出口或配置入口。处置环节会直接触及线上业务，AI 起步阶段尚不足以承担执行风险，因此卡片保留原有运维按钮，AI 仅以文字建议辅助、由人决定执行。</p>
+
+        <figure class="work-figure work-figure-wide card-anatomy-figure">
+          <div class="card-anatomy-grid">
+            <div class="card-anatomy-host">
+              <div class="card-anatomy-head">完整卡片 · 分析结论</div>
+              <img src="../assets/images/work/problem-card/card-02-conclusion.png" alt="Problem 钉钉卡片完整形态（分析结论 Tab）：保留摘要与处置操作，诊断区承载结论与因果链" loading="lazy">
+            </div>
+
+            <div class="card-anatomy-states">
+              <div class="card-anatomy-col">
+                <div class="card-anatomy-head">正常态其余两层 · 3 Tab</div>
+                <div class="card-anatomy-slice">
+                  <div class="card-anatomy-slice-label">指标（事实）</div>
+                  <img src="../assets/images/work/problem-card/slice-01-metrics.png" alt="指标 Tab：异常指标时序趋势（今日 / 昨日 / 上周对比）" loading="lazy">
+                </div>
+                <div class="card-anatomy-slice">
+                  <div class="card-anatomy-slice-label">排查思路（分步推理）</div>
+                  <img src="../assets/images/work/problem-card/slice-03-reasoning.png" alt="排查思路 Tab：带阶段结论标签的编号步骤，关键指标与 SQL ID 可点击下钻" loading="lazy">
+                </div>
+              </div>
+
+              <div class="card-anatomy-col">
+                <div class="card-anatomy-head">过程与降级态 · 收缩为 2 Tab</div>
+                <div class="card-anatomy-slice">
+                  <div class="card-anatomy-slice-label">分析中</div>
+                  <img src="../assets/images/work/problem-card/slice-04-loading.png" alt="分析中态：收缩为两个 Tab，明确展示诊断进行中状态" loading="lazy">
+                </div>
+                <div class="card-anatomy-slice">
+                  <div class="card-anatomy-slice-label">分析失败</div>
+                  <img src="../assets/images/work/problem-card/slice-05-failed.png" alt="分析失败态：收缩为两个 Tab，露出可点击 Trace ID 与重试、深度分析入口" loading="lazy">
+                </div>
+                <div class="card-anatomy-slice">
+                  <div class="card-anatomy-slice-label">暂不支持</div>
+                  <img src="../assets/images/work/problem-card/slice-06-unsupported.png" alt="暂不支持态：收缩为两个 Tab，给出自动诊断配置入口" loading="lazy">
+                </div>
+                <div class="card-anatomy-slice">
+                  <div class="card-anatomy-slice-label">未开启诊断</div>
+                  <img src="../assets/images/work/problem-card/slice-07-disabled.png" alt="未开启自动诊断态：收缩为两个 Tab，直接引导开启诊断配置" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <figcaption class="figure-caption">
+            左侧为完整卡片载体（分析结论），右侧展开同一诊断区的其余 6 种状态：正常态以指标、结论、排查思路三层白盒呈现；过程、失败与未配置态主动从 3 个 Tab 收缩为 2 个，直接露出 Trace ID 或配置入口。
+          </figcaption>
+        </figure>
+
+        <p><strong>深潜核验与现场嵌入。</strong>排查是从结论往源头追溯的过程。卡片上的标题、规则、指标等线索均直达对应详情页，切换触点时上下文不断；PC 详情页顺着「结论 → 影响面 → 因果链 → 异常源头」组织同屏互证，并在证据 Tab 入口前置线索数量，帮工程师在切换前预判线索分布；端内 H5 承接移动端轻量追问。由于工程师日常排查常始于具体资源视图，RCA 侧栏同步嵌入应用、监控项与规则的原有观测页，让验证留在既有现场。</p>
+
+        <figure class="work-figure work-figure-wide work-figure-framed" style="margin-bottom: 36px;">
+          <img src="../assets/images/work/problem-detail-overview.png" alt="Problem PC 详情页 · 概览：顶部时间轴映射告警、人工介入与恢复，右上角将人工完结与系统状态分离；分析结论区展示分析耗时与调用工具数，Trace / 日志 / 变更历史 / 相似 Problem 入口前置线索数量" loading="lazy">
+          <figcaption class="figure-caption">
+            PC 详情页 · 概览：顶部时间轴映射告警、人工介入与恢复，右上角分离人工完结与系统状态；分析结论区展示耗时与调用工具数，证据 Tab 前置线索数量。
+          </figcaption>
+        </figure>
+
+        <figure class="work-figure work-figure-wide work-figure-pair">
+          <div class="work-figure-pair-grid">
+            <div class="work-figure-pair-col">
+              <img src="../assets/images/work/problem-h5.png" alt="端内 H5（钉钉第四屏）：移动端轻量深潜分析结论与影响范围，底部支持对话追问与暂停预警" loading="lazy">
+              <div class="figure-caption">端内 H5 · 移动端轻量核验与对话追问</div>
+            </div>
+            <div class="work-figure-pair-col">
+              <img src="../assets/images/work/problem-rule-rca-sidebar.png" alt="原有观测页 RCA 侧栏嵌入（预警规则详情页示例）：在规则趋势与历史状态现场右侧浮出同一套 RCA 分析结论与因果链" loading="lazy">
+              <div class="figure-caption">原有观测页 · 同一套 RCA 侧栏同步嵌入应用、指标视图与预警规则现场</div>
+            </div>
+          </div>
+        </figure>
+
+        <!-- 收束 -->
+        <p id="closing"><strong>收束</strong></p>
+
+        <p>上述判断落在三个层面：多触点裁剪与二次推送锚定，处理的是<strong>注意力分配问题</strong>；三层白盒推理、同屏互证与现场嵌入，处理的是<strong>高风险下的验证信任问题</strong>；状态与轨迹分离、显性降级与执行权留人，处理的是<strong>自动化介入后的控制边界问题</strong>。</p>
+
+        <p>这三条线与《复杂的 Obs 产品》一脉相承，都是在人与系统之间分配复杂度。区别在于，这里的「系统」不再只呈现数据，而是开始自己做判断。</p>
+
+        <!-- 边界与验证口径 -->
+        <p class="aside"><strong>边界与验证口径</strong><br>
+        项目已完成全链路设计与研发落地，目前在部分应用灰度，尚无线上实测数据。后续将围绕两类信号持续验证与校准：一是以卡片接手情况、单 Problem 推送频次观察触达分流效率；二是在验证与处置后分设两个反馈节点——RCA 处的「有帮助 / 没帮助」回收推理质量信号，人工完结时的有效 / 无效标注回收告警聚合有效性信号。</p>
+
+        <!-- 文末文章引导 -->
+        <div class="work-article-link">
+          <p>关于 AIOps 协作边界背后的设计原则——</p>
+          <a href="../writing/ai-for-ops-shift.html" class="article-link-pill">
+            <span class="link-arrow">→</span>
+            <span class="link-text">《AIOps 产品演进中，体验设计能做什么》</span>
+          </a>
+        </div>
+
+      </div>
+
+
+      <!-- Byline -->
+      <div class="article-byline article-byline-end">
+        <span class="byline-author">Cherry</span>
+      </div>
+
+      <!-- Article End -->
+      <div class="article-end">
+        <span class="end-mark">·</span>
+      </div>
+
+      <!-- Prev / Next work nav -->
+      <nav class="work-nav" aria-label="作品切换">
+        <a href="trace-for-ai.html" class="work-nav-link work-nav-prev">
+          <span class="work-nav-direction">← 上一个作品</span>
+          <span class="work-nav-title">Trace for AI · AI 应用可观测性</span>
+        </a>
+        <a href="sre-agent.html" class="work-nav-link work-nav-next">
+          <span class="work-nav-direction">下一个作品 →</span>
+          <span class="work-nav-title">SRE Agent · AI 运维助手</span>
+        </a>
+      </nav>
+
+      <!-- Back -->
+      <div class="article-back">
+        <a href="../#work" class="back-link">
+          <span class="back-arrow">←</span>
+          <span>返回作品集</span>
+        </a>
+      </div>
+
+    </div>
+  </article>
+
+  <script src="../assets/nav.js"></script>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const menuOverlay = document.getElementById('menuOverlay');
+
+    function openMenu() {
+      menuOverlay.classList.add('open');
+      menuToggle.classList.add('active');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuOverlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      menuOverlay.classList.remove('open');
+      menuToggle.classList.remove('active');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuOverlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', () => {
+      if (menuOverlay.classList.contains('open')) closeMenu();
+      else openMenu();
+    });
+
+    document.querySelectorAll('.menu-item').forEach(item => {
+      item.addEventListener('click', () => setTimeout(closeMenu, 100));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuOverlay.classList.contains('open')) closeMenu();
+    });
+
+    // TOC scroll spy
+    const tocLinks = document.querySelectorAll('.toc-link');
+    const sections = ['chapter-1', 'chapter-2', 'chapter-3', 'closing']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    function updateActiveSection() {
+      const scrollPos = window.scrollY + window.innerHeight * 0.3;
+      let activeId = null;
+      sections.forEach(section => {
+        if (section.offsetTop <= scrollPos) activeId = section.id;
+      });
+      tocLinks.forEach(link => {
+        link.classList.toggle('active', link.dataset.target === activeId);
+      });
+    }
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    updateActiveSection();
+  </script>
+
+</body>
+</html>
