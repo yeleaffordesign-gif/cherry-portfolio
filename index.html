@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>叶潇蓉 · 产品设计师</title>
   <meta name="description" content="9年产品设计经验，专注 B2B 可观测性领域。在技术数据与人类决策之间，设计那层翻译。">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body id="top">
@@ -38,6 +39,10 @@
           <span class="menu-zh">作品</span>
           <span class="menu-en">Work</span>
         </a>
+        <a href="#workflows" class="menu-item">
+          <span class="menu-zh">工作流</span>
+          <span class="menu-en">Workflows</span>
+        </a>
         <a href="#writing" class="menu-item">
           <span class="menu-zh">文章</span>
           <span class="menu-en">Writing</span>
@@ -69,6 +74,7 @@
         <span class="tag">B2B 可观测性</span>
         <span class="tag">Agentic UX</span>
         <span class="tag">AI-Native 产品</span>
+        <span class="tag">AI Workflows</span>
       </div>
     </div>
   </header>
@@ -139,48 +145,56 @@
           <span class="work-arrow">→</span>
         </a>
 
-        <a href="work/sre-agent.html" class="work-item reveal">
-          <div class="work-meta">
-            <span class="work-type">AI for Ops</span>
-            <span class="work-status">进行中</span>
-          </div>
-          <div class="work-content">
-            <h3 class="work-title">SRE Agent · <span class="title-line2">AI 运维助手</span></h3>
-            <p class="work-desc">
-              基于可观测数据的对话式运维助手。<br>
-              重点设计 AI 结论与行动路径的可信表达。
-            </p>
-          </div>
-          <div class="work-thumb">
-            <img src="assets/images/work/sre-agent-thumb.png" alt="SRE Agent 缩略图">
-          </div>
-          <span class="work-arrow">→</span>
-        </a>
-
       </div>
     </div>
   </section>
 
-  <!-- Other work · 其他项目 -->
-  <section class="section" id="more-work">
+  <!-- Workflows · 工作流与工程 -->
+  <section class="section" id="workflows">
     <div class="container">
       <div class="section-header">
-        <p class="section-label">数据大屏 / Dashboard</p>
-        <p class="section-intro">未展开为独立案例。</p>
+        <p class="section-label">工作流与工程 / AI Workflows</p>
+        <p class="section-intro">与 AI 协作的方法沉淀。</p>
       </div>
 
-      <figure class="work-figure work-figure-wide bigscreen-figure reveal">
-        <img src="assets/images/work/bigscreen-1111.png" alt="大促实时监控指挥中心数据大屏：交易创建、付款成功等核心链路实时指标，数据中心分区，应用错误码分布，呈现超大屏下的信息密度与栅格组织" loading="lazy">
-      </figure>
+      <!-- 上层：开源仓库概览 -->
+      <div class="wf-repo reveal">
+        <div class="wf-repo-body">
+          <h3 class="wf-repo-title">ai-workflows · <span class="wf-nowrap">个人 AI 协作库</span></h3>
+          <p class="wf-repo-desc">记录实际项目中的 AI 协作流程与人机边界判断，让经验可以跨项目复用与验证。</p>
+        </div>
+        <a class="wf-link" href="https://github.com/yeleaffordesign-gif/ai-workflows" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 ↗</a>
+      </div>
 
-      <div class="bigscreen-cap reveal">
-        <h3 class="cap-title">双 11 / 618 · 大促实时监控指挥中心</h3>
-        <p class="cap-desc">面向远距离、多人同时盯屏，信息密度与辨识度是超大屏的核心约束。超大屏分辨率下的信息密度与栅格规范，重复监控模块组件化交接。2021—2023 主导设计，此后历年大促沿用、仅更新数据。</p>
+      <!-- 下层：两条工作流 -->
+      <div class="wf-grid">
+
+        <article class="wf-card reveal">
+          <p class="wf-index">01 · Design Systems</p>
+          <h3 class="wf-title">从设计规范到代码管线</h3>
+          <p class="wf-desc">将设计规范转化为前端可消费的样式与组件代码。AI 承担提取与编译，设计师保留命名与取舍判断，使规范更新能够稳定同步至代码。</p>
+          <div class="wf-links">
+            <a class="wf-link" href="https://github.com/yeleaffordesign-gif/ai-workflows/blob/main/workflows/01-ds-to-code.md" target="_blank" rel="noopener noreferrer">查看流程与架构 ↗</a>
+          </div>
+        </article>
+
+        <article class="wf-card reveal">
+          <p class="wf-index">02 · Vibe Coding</p>
+          <h3 class="wf-title">0-1 产品搭建与验证</h3>
+          <p class="wf-desc">以自用应用 Cherry's Life 验证设计师主导 0-1 搭建的协作方式。将功能结构与视觉细化分层推进，并以真实日常使用检验交付质量。</p>
+          <div class="wf-links">
+            <a class="wf-link" href="https://github.com/yeleaffordesign-gif/ai-workflows/blob/main/cases/cherrys-life.md" target="_blank" rel="noopener noreferrer">查看实战复盘 ↗</a>
+            <!-- 纯前端 Demo 上线后取消注释并替换链接：
+            <a class="wf-link" href="https://example.com/cherrys-life-demo" target="_blank" rel="noopener noreferrer">在线 Demo ↗</a>
+            -->
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
 
-  <!-- Transition: work → writing -->
+  <!-- Transition: workflows → writing -->
   <div class="container">
     <div class="transition reveal">
       <div class="transition-mark"></div>
@@ -254,7 +268,7 @@
 
           <div class="exp-item">
             <p class="exp-role">用户体验设计 · Design Owner</p>
-            <p class="exp-meta">阿里巴巴 · 长期驻场 · 2021 — 至今<br>以 Design Owner 身份长期独立负责、端到端主导设计（非项目外包交付）：Sunfire 企业级监控平台——37 租户、20,000+ 应用，从顶层信息架构到模块交互细节；同时负责 Trace for AI、Problem（智能告警聚合与 AI 根因排查）、SRE Agent 等 AI 方向的产品体验设计；以及 World Box 等独立项目。</p>
+            <p class="exp-meta">阿里巴巴 · 长期驻场 · 2021 — 至今<br>以 Design Owner 身份长期独立负责、端到端主导设计：Sunfire 企业级监控平台（37 租户、20,000+ 应用）顶层信息架构与交互体系；Trace for AI、Problem 等 AI 可观测与 AIOps 方向的产品体验设计；以及企业级 Design System 从 0-1 到代码管线的工程化建设。</p>
           </div>
 
           <div class="exp-item">
@@ -277,7 +291,7 @@
           <div class="skills-divider"></div>
           <p class="skills-text">
             <strong>设计能力</strong><br>
-            信息架构 · 设计策略 · Agentic UX
+            信息架构 · 设计策略 · Agentic UX · Design Systems &amp; AI Workflows
           </p>
           <div class="skills-divider"></div>
           <p class="skills-text">
@@ -302,6 +316,7 @@
         <div class="footer-contact">
           <a href="mailto:cherryye5663@163.com">cherryye5663@163.com</a>
           <a href="assets/cherry-ye-resume.pdf" target="_blank" rel="noopener">简历 PDF</a>
+          <a href="https://github.com/yeleaffordesign-gif/ai-workflows" target="_blank" rel="noopener noreferrer">ai-workflows ↗</a>
         </div>
         <p class="footer-note">© 2026 叶潇蓉 · Cherry Ye</p>
       </div>
