@@ -37,6 +37,10 @@
           <span class="menu-zh">作品</span>
           <span class="menu-en">Work</span>
         </a>
+        <a href="../#workflows" class="menu-item">
+          <span class="menu-zh">工作流</span>
+          <span class="menu-en">Workflows</span>
+        </a>
         <a href="../#writing" class="menu-item">
           <span class="menu-zh">文章</span>
           <span class="menu-en">Writing</span>
@@ -158,11 +162,7 @@
 
         <h3 class="sub-heading">上线后 · 采用与验证</h3>
 
-        <p>通用监控项作为统一入口上线，12 种旧类型入口并未下线、保持同等可见，用户配置时可自由选择。上线后通用类型已有真实使用；但在创建侧，目前多数新建监控项仍从旧类型入口进入——旧入口未下线、存量资产持续被使用、老用户存在路径依赖，通用类型的采用仍处早期。</p>
-
-        <p>这并不动摇类型统一的设计依据——它来自领域事实：用户配置时真正要回答的是“监控什么数据”，而不是“选哪种类型”，前置的类型区分本身就是设计强加的认知负担；这个判断的成立与否，取决于用户任务的结构，而非采用得多快。</p>
-
-        <p class="aside">采用进度本身，现有埋点还回答不了：它记录的是监控项的访问量，而非“配置时是否选择通用”。要真正验证类型统一的采用，需要在配置入口补埋类型选择行为——这是已识别的下一步。</p>
+        <p>通用监控项上线后已有真实使用，但 12 种旧类型入口保持并行，老用户存在路径依赖，目前多数新建仍从旧入口进入。现有埋点仅覆盖监控项访问量，下一步将在创建入口补埋类型选择行为，以验证实际迁移进度。</p>
 
         <h3 class="sub-heading">步数缩短</h3>
 
@@ -213,16 +213,7 @@
 
         <h3 class="sub-heading">沉淀为 Design System</h3>
 
-        <p>识别共性、统一为专用组件，如果只停在“每次设计时记得保持一致”，一致性就依赖设计者的自觉。要让它成为系统层的约束，需要把这些判断沉淀成可被消费的规范。我独立搭建了 Sunfire Design System，并借助 AI 把平台既有的视觉规则结构化为 design token。</p>
-
-        <figure class="work-figure work-figure-wide work-figure-clean">
-          <img src="../assets/images/work/sunfire-ds-tokens.png" alt="Sunfire Design System v1.0.0 · Design Token 页：144 个 token 覆盖 Color / Typography / Spacing / Size / Border Radius / Shadow / Motion 七类，采用原始 Palette + 语义色两层结构" loading="lazy">
-          <figcaption class="figure-caption">
-            Design Token · 144 个 token，遵循 W3C Design Tokens 标准
-          </figcaption>
-        </figure>
-
-        <p>Token 分两层：原始 Palette 与语义色。业务侧优先消费语义色——这样换肤、主题调整、语义调色都只需改中间层，不必回头动每个消费点。这是把“一致性”从设计约定变成结构约束。</p>
+        <p>识别出的跨模块共性不能只靠设计自觉维持，需要沉淀为可消费的工程约束。首批沉淀的四个专用组件（GroupTagKey、DefineTagKey、MetricSelect、SpanFilter）分别对应聚合维度、条件关系、指标选择与 Span 过滤，是可观测领域共性落到工程侧的直接形态。</p>
 
         <figure class="work-figure work-figure-wide work-figure-clean">
           <img src="../assets/images/work/sunfire-ds-component.png" alt="Sunfire Design System · 组件 Demo 页：SpanFilter 组件的交互演示、引入方式与 tsx 用法示例，左侧为组件目录" loading="lazy">
@@ -231,11 +222,7 @@
           </figcaption>
         </figure>
 
-        <p>组件库首批收录的四个组件——GroupTagKey、DefineTagKey、MetricSelect、SpanFilter——都不是通用控件，而是本章讲的那些“跨模块共性”的直接产物：聚合维度、条件关系、指标选择、Span 过滤。它们是可观测领域的专用组件，也正是识别共性这套判断落到工程侧的形态。</p>
-
-        <p class="aside"><strong>边界与现状</strong><br>
-        当前是 v1.0.0。这 144 个 token 编码的是 Sunfire 全平台通用的视觉语言，首批从 problems 模块抽取落库；全平台 token 的抽取仍在进行中。组件同理——平台里已统一的专用组件不止这四个，收录进 DS 的工作与 token 抽取同步推进。<br>
-        token 化的组织方式，是朝 Design-to-Code 方向做的结构准备，为未来与前端工程的对接预留了基础——能否直接落地 D2C 仍取决于具体技术栈，是下一步要验证的方向。</p>
+        <p>这些专用组件与原始 Palette / 语义层双层 Token 一同沉淀为 Sunfire Design System，每个组件均提供交互演示与 .tsx 用法，使跨模块一致性与主题演进由系统结构承接。</p>
 
         <!-- Chapter 06 · 延伸阅读 · Filters -->
         <div class="judgment" id="chapter-6">
