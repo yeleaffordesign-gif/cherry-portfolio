@@ -236,21 +236,21 @@
 
         <p>追溯需要被快速调用——否则记录得再全，也只是等着落灰的日志。</p>
 
-      </div>
+        <!-- 尾注 -->
+        <div class="article-closing" id="closing">
+          <h2 class="closing-title">尾注</h2>
 
-      <!-- 尾注 -->
-      <div class="article-closing" id="closing">
-        <h2 class="closing-title">尾注</h2>
+          <p>这三个转变处理的问题不在同一个层面。</p>
 
-        <p>这三个转变处理的问题不在同一个层面。</p>
+          <p>第一个转变处理的是 AI 的输出如何被用户接受——是判断的可读、可信、可验证的问题。</p>
 
-        <p>第一个转变处理的是 AI 的输出如何被用户接受——是判断的可读、可信、可验证的问题。</p>
+          <p>第二个转变处理的是 AI 和用户在同一任务里如何工作分配——是协作流转、介入节点、错误处理的问题。</p>
 
-        <p>第二个转变处理的是 AI 和用户在同一任务里如何工作分配——是协作流转、介入节点、错误处理的问题。</p>
+          <p>第三个转变处理的是 AI 在线上的演化如何被支持——是反馈采集、行为追溯、生命周期运营的问题。</p>
 
-        <p>第三个转变处理的是 AI 在线上的演化如何被支持——是反馈采集、行为追溯、生命周期运营的问题。</p>
+          <p>三个转变指向同一件事：AIOps 产品里，设计师的工作对象从“信息呈现”变成了“用户和系统的关系”。关系如何被建立、维持、修正，是新的核心问题。</p>
+        </div>
 
-        <p>三个转变指向同一件事：AIOps 产品里，设计师的工作对象从“信息呈现”变成了“用户和系统的关系”。关系如何被建立、维持、修正，是新的核心问题。</p>
       </div>
 
       <!-- Byline (放在文末) -->
@@ -285,44 +285,44 @@
     </div>
   </article>
 
-  <!-- Menu interaction (与作品页一致：菜单切换 + ESC + 点击空白关闭) -->
+  <script src="../assets/nav.js"></script>
   <script>
+    // Menu toggle
     const menuToggle = document.getElementById('menuToggle');
     const menuOverlay = document.getElementById('menuOverlay');
 
-    function toggleMenu(open) {
-      const isOpen = typeof open === 'boolean' ? open : !menuOverlay.classList.contains('active');
-      menuOverlay.classList.toggle('active', isOpen);
-      menuToggle.classList.toggle('active', isOpen);
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuOverlay.setAttribute('aria-hidden', String(!isOpen));
-      document.body.style.overflow = isOpen ? 'hidden' : '';
+    function openMenu() {
+      menuOverlay.classList.add('open');
+      menuToggle.classList.add('active');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuOverlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
     }
 
-    menuToggle.addEventListener('click', () => toggleMenu());
+    function closeMenu() {
+      menuOverlay.classList.remove('open');
+      menuToggle.classList.remove('active');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuOverlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
 
-    // ESC 关闭
+    menuToggle.addEventListener('click', () => {
+      if (menuOverlay.classList.contains('open')) closeMenu();
+      else openMenu();
+    });
+
+    document.querySelectorAll('.menu-item').forEach(item => {
+      item.addEventListener('click', () => {
+        setTimeout(closeMenu, 100);
+      });
+    });
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menuOverlay.classList.contains('active')) {
-        toggleMenu(false);
+      if (e.key === 'Escape' && menuOverlay.classList.contains('open')) {
+        closeMenu();
       }
     });
-
-    // 点击菜单项时关闭
-    document.querySelectorAll('.menu-item').forEach(item => {
-      item.addEventListener('click', () => toggleMenu(false));
-    });
-
-    // Scroll progress
-    const articleBody = document.body;
-    function updateProgress() {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = Math.min(scrollTop / docHeight, 1);
-      articleBody.style.setProperty('--scroll-progress', progress);
-    }
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    updateProgress();
 
     // Article TOC active section
     const tocLinks = document.querySelectorAll('.toc-link');
