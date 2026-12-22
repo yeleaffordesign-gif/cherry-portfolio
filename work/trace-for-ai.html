@@ -260,7 +260,9 @@
           <h2 class="judgment-title">边界与下一步<br><span class="chapter-subtitle">从单实例深潜到批量收敛</span></h2>
         </div>
 
-        <p>本范式覆盖单实例深潜；从一个聚合告警先收敛到「是哪一批」、再进「哪一条」的排查动线，是我识别到的下一步方向——所需的 span 粒度筛选能力已在 Sunfire 的 Span view 中验证过。</p>
+        <p>当前范式解决的是单实例深潜：已知某条异常对话或 Trace，逐层下穿到具体出错的轮次与步骤。但在生产环境里，模型退化、Prompt 变更或工具异常往往不会只暴露在单条对话上，而是表现为某一批流量的质量或耗时漂移。</p>
+
+        <p>因此完整的 AI 排障动线应分为两段：先从聚合告警或抽样评估收敛到「是哪一批」，再切入 Conversation view 与 Loop view 深潜到「哪一条的哪一步」。前一段所需的 Span 粒度筛选能力已在 Sunfire 的 Span view 中验证过，将两段串联是下一步的演进方向。</p>
 
         <!-- 文末关于新范式的延展阅读 -->
         <div class="work-article-link">
