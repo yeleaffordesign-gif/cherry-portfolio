@@ -2591,3 +2591,24 @@ body.lb-lock { overflow: hidden; }
 
 /* 首页案例标题：副标题整体换行，避免「根 / 因排查」式断词 */
 .work-item .work-title .title-line2 { white-space: nowrap; }
+
+/* 等宽双图并排（用于宽屏同比例双图，如 Sunfire DS Token + 组件 Demo） */
+.work-figure-pair-even .work-figure-pair-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 680px) {
+  .work-figure-pair-even .work-figure-pair-grid {
+    grid-template-columns: 1fr;
+  }
+  .work-figure-pair-even .work-figure-pair-col:first-child img {
+    max-width: none;
+  }
+}
+
+/* 跨页锚点跳转留白，避免固定顶栏压住区段顶边 */
+.section[id] { scroll-margin-top: 88px; }
+
+@media (max-width: 720px) {
+  .section[id] { scroll-margin-top: 72px; }
+}

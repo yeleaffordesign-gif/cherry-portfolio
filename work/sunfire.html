@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sunfire · 企业级监控平台 · Cherry Ye</title>
   <meta name="description" content="Sunfire 是一个企业级监控平台，与 Datadog 同类型。本文记录我在这个平台上的几个核心设计判断。">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body id="top" class="article-body" data-progress="true">
@@ -215,14 +216,20 @@
 
         <p>识别出的跨模块共性不能只靠设计自觉维持，需要沉淀为可消费的工程约束。首批沉淀的四个专用组件（GroupTagKey、DefineTagKey、MetricSelect、SpanFilter）分别对应聚合维度、条件关系、指标选择与 Span 过滤，是可观测领域共性落到工程侧的直接形态。</p>
 
-        <figure class="work-figure work-figure-wide work-figure-clean">
-          <img src="../assets/images/work/sunfire-ds-component.png" alt="Sunfire Design System · 组件 Demo 页：SpanFilter 组件的交互演示、引入方式与 tsx 用法示例，左侧为组件目录" loading="lazy">
-          <figcaption class="figure-caption">
-            组件 Demo · 每个组件提供可交互演示与 tsx 用法
-          </figcaption>
+        <figure class="work-figure work-figure-wide work-figure-pair work-figure-pair-even">
+          <div class="work-figure-pair-grid">
+            <div class="work-figure-pair-col">
+              <img src="../assets/images/work/sunfire-ds-tokens.png" alt="Sunfire Design System v1.0.0 · Design Token 页：144 个 token 覆盖 Color / Typography / Spacing / Size / Border Radius / Shadow / Motion 七类，采用原始 Palette + 语义色两层结构" loading="lazy">
+              <div class="figure-caption">Design Token · 144 个双层 Token，遵循 W3C DTCG 标准</div>
+            </div>
+            <div class="work-figure-pair-col">
+              <img src="../assets/images/work/sunfire-ds-component.png" alt="Sunfire Design System · 组件 Demo 页：SpanFilter 组件的交互演示、引入方式与 tsx 用法示例，左侧为组件目录" loading="lazy">
+              <div class="figure-caption">组件 Demo · 每个组件提供可交互演示与 .tsx 用法</div>
+            </div>
+          </div>
         </figure>
 
-        <p>这些专用组件与原始 Palette / 语义层双层 Token 一同沉淀为 Sunfire Design System，每个组件均提供交互演示与 .tsx 用法，使跨模块一致性与主题演进由系统结构承接。</p>
+        <p>这些专用组件与 144 个原始 Palette / 语义层双层 Token（遵循 W3C DTCG 标准）一同沉淀为 Sunfire Design System，每个组件均提供交互演示与 .tsx 用法，使跨模块一致性与主题演进由系统结构承接。从规范抽取到前端代码的完整工程管线详见首页 <a class="aside-link" href="../#workflows">AI Workflows</a>（<a class="aside-link" href="https://github.com/yeleaffordesign-gif/ai-workflows/blob/main/workflows/01-ds-to-code.md" target="_blank" rel="noopener noreferrer">01-ds-to-code ↗</a>）。</p>
 
         <!-- Chapter 06 · 延伸阅读 · Filters -->
         <div class="judgment" id="chapter-6">
